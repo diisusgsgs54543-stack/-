@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blender Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; }
+    .question { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    #result { white-space: pre-line; margin-top: 25px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Blender Тесті</h1>
+  <form id="quizForm"></form>
+  <button onclick="finishTest()">Аяқтау</button>
+  <div id="result"></div>
+
+<script>
+const questions = [
+  {q: "Неліктен басып шығарар алдында соңғы үлгіні тексеру керек?", a:["Материалды өзгерту үшін","Камераны дайындау үшін","Тор қателерін, қиылысулар мен үзілістерді болдырмау үшін","Беттер санын көбейту үшін","Нысанды қайта бояу үшін"], correct:2},
+  {q:"Алдын ала басып шығарудан кейінгі модель өлшемі дұрыс болмаса ше?",a:["Түсін өзгерту","Сызықтардың қалыңдығын азайту","SketchUp ішіндегі өлшемдерді нақтылау және үлгіні қайта құрастыру","Көлеңкелерді орнату","Көпбұлыштарды көбейту"],correct:2},
+  {q:"Неліктен ретопология міндетті?",a:["UV жою үшін","Тығыздықты азайту және анимацияға қолайлы ету","Шыңдар санын көбейту","Түс өзгерту","Камера жақсарту"],correct:1}
+]; // Қалған сұрақтарды осындай форматта қоса береміз
+
+const form = document.getElementById("quizForm");
+questions.forEach((item, i) => {
+  let div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `<b>${i+1}. ${item.q}</b><br>` +
+    item.a.map((opt, idx) => `
+      <label><input type='radio' name='q${i}' value='${idx}'> ${opt}</label><br>
+    `).join("");
+  form.appendChild(div);
+});
+
+function finishTest(){
+  let score = 0;
+  let resultText = "";
+
+  questions.forEach((item, i) => {
+    let selected = document.querySelector(`input[name='q${i}']:checked`);
+    if(!selected){ resultText += `${i+1}) Жауап берілмеген\n`; return; }
+    let ans = Number(selected.value);
+    if(ans === item.correct){ score++; resultText += `${i+1}) ДҰРЫС ✔\n`; }
+    else { resultText += `${i+1}) ҚАТЕ ✘ — Дұрысы: ${item.a[item.correct]}\n`; }
+  });
+
+  resultText += `\nЖалпы нәтиже: ${score}/${questions.length}`;
+  document.getElementById("result").innerText = resultText;
+}
+</script>
+</body>
+</html>
